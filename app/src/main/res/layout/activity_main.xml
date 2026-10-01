@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generative AI Used: Claude (Anthropic, September 30, 2026)
+     Purpose: Layout for Activity 0 (start screen)
+     Prompt: "goal is to get a 100%, give me step by step instructions to get to the end of this." -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Context Monitor"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/recordCountText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="32dp"
+            android:text="Records stored: 0"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/recordHealthDataButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Record health data" />
+
+        <Button
+            android:id="@+id/deleteAllDataButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Delete all recorded data" />
+    </LinearLayout>
+</LinearLayout>
