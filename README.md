@@ -5,12 +5,12 @@
 
 ## How the app works
 
-The app has three screens and a local Room (SQLite) database.
+The app has three screens and a local SQLite database, created with Android's built-in SQLiteOpenHelper.
 
 - **Activity 0 (MainActivity):** the start screen. "Record health data" opens Activity 1. "Delete all recorded data" erases every row in the database.
 - **Activity 1 (SignsActivity):** measures two vital signs.
-  - Heart rate: the helper function reads frames from a 45 second back camera video (flash on, finger over the lens) and counts brightness peaks in the red coloration. Because I developed on an emulator, the app uses the course provided heart rate video file.
-  - Respiratory rate: the helper function uses 45 seconds of X, Y and Z accelerometer data from a phone resting on the chest. On the emulator, the app reads the three course provided CSV files.
+  - Heart rate: the helper function reads frames from a 45 second back camera video (flash on, finger over the lens) and counts brightness peaks in the red coloration. Because I developed on an emulator, the app uses the course provided heart rate video, converted from a 250 MB .mp4 to a 1080p H.264 .mov because the emulator could not decode the original. On this video the app reported 135 bpm.
+  - Respiratory rate: the helper function uses 45 seconds of X, Y and Z accelerometer data from a phone resting on the chest. On the emulator, the app reads the three course provided CSV files. On this data the app reported 10 breaths per minute.
 - **Activity 2 (SymptomsActivity):** the user picks a symptom from a list of 10 and rates it from 0 to 5. Any symptom not rated is saved as 0. "Upload Symptoms" inserts one row containing 12 values (heart rate, respiratory rate and 10 symptom ratings) plus a timestamp.
 
 ---
@@ -119,6 +119,8 @@ My view has changed. Before this project I thought of mobile computing as buildi
 
 **Developing without the real device.** I built the app on an emulator that has no real camera or accelerometer input, so I had to replay recorded CSV files and a recorded video. Testing a mobile system means testing the sensing and data pipeline, not just whether the buttons work.
 
+**The development machine and video format were constraints too.** The Android 15 emulator needed at least 6 GB of storage, and I had to free disk space on my laptop before it could run at all. The course heart rate video was a 250 MB high bitrate .mp4 that the emulator could not decode (every frame came back as a null pointer in the log), so I converted it to a 1080p H.264 .mov. I also had to change the helper code, which found the video's path through a MediaStore column deprecated since API 29.
+
 **Data and privacy are part of the design.** The "delete all recorded data" requirement exists because of data protection laws and app store rules, not because of the interface.
 
 **It is a distributed system.** bHealthy spans an EEG headset, ECG sensors, a laptop and a phone, and Health-Dev generates code for both the sensors and the phone. Deciding where each computation runs is a core design question.
@@ -129,12 +131,12 @@ So I now see mobile computing as building systems that sense the user and their 
 
 ## Generative AI Acknowledgment
 
-Portions of the code in this project were generated with assistance from Claude, an AI tool developed by Anthropic. Claude was also used to help outline and draft the written answers above, which I reviewed and edited.
+Portions of the code in this project were generated with assistance from Claude, an AI tool developed by Anthropic. The written answers above were first drafted with Claude's assistance and then revised, with parts rewritten in my own words. I set up the project and emulator, integrated and tested the code, and resolved the build, emulator and video issues.
 
 Reference: Anthropic. (2026). Claude [Large language model]. claude.ai
 
-* Estimated percentage of code influenced by Generative AI: XX%
-* Method: lines generated with AI divided by lines I added, excluding the template code Android Studio generated when the project was created. Adjusted for lines I rewrote myself.
+* Estimated percentage of code influenced by Generative AI: ~90%
+* Method: AI generated lines divided by lines I added, excluding the template code Android Studio generated and the course provided helper code.
 
 Each AI assisted section of code has an inline comment block listing the tool, date, purpose and prompt.
 
