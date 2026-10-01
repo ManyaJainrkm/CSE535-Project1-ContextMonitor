@@ -142,4 +142,4 @@ Each AI assisted section of code has an inline comment block listing the tool, d
 
 ## Links
 
-- Demo video (unlisted YouTube): https://youtu.be/k6pIGxa_nYk
+- Demo video (unlisted YouTube): https://youtu.be/5SWAyQjYsiQ
